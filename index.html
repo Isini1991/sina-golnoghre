@@ -682,6 +682,7 @@ setTimeout(window.__loadWings, 3000);
         <div class="album-tabs" role="tablist" aria-label="Albums">
           <button class="album-tab is-on" type="button" role="tab" aria-selected="true" data-album="0" data-i18n="alb.0">Carnivalesque <b>Down the River</b></button>
           <button class="album-tab" type="button" role="tab" aria-selected="false" data-album="1" data-i18n="alb.1">ماخولا <b>خروس</b></button>
+          <button class="album-tab" type="button" role="tab" aria-selected="false" data-album="2" data-i18n="alb.2">ماخولا <b>نمی‌کاهم</b></button>
         </div>
         <figure class="album-figure">
           <div class="jewel" id="jewel">
@@ -2007,7 +2008,7 @@ function soundJewelUpdate(p){
   o = o * o * (3 - 2 * o);                     /* smoothstep */
   jewelLid.style.transform = 'rotateY(' + (-86 * o).toFixed(2) + 'deg)';
 }
-/* ---------- album switcher: Carnivalesque «Down the River» / ماخولا «خروس» ---------- */
+/* ---------- album switcher: Carnivalesque «Down the River» / ماخولا «خروس» و «نمی‌کاهم» ---------- */
 var ALBUMS = [
   {
     key: 'downtheriver',
@@ -2053,6 +2054,7 @@ var ALBUMS = [
   {
     key: 'khoros',
     hasArt: true,
+    artSet: 'khoros',
     cover: 'content/khoros-cover.webp?v=1',
     coverAltFa: 'کاور آلبوم خروس — ماخولا',
     coverAltEn: 'Khoroos (The Rooster) album cover — Makhoola',
@@ -2097,6 +2099,59 @@ var ALBUMS = [
     link: 'https://beeptunes.com/album/568384163/%D8%AE%D8%B1%D9%88%D8%B3',
     linkTextFa: '<span>↗</span> شنیدن در بیپ‌تونز',
     linkTextEn: '<span>↗</span> Listen on Buntunes'
+  },
+  {
+    key: 'nemikaham',
+    hasArt: true,
+    artSet: 'nemikaham',
+    cover: 'content/nemikaham-cover.webp?v=1',
+    coverAltFa: 'کاور آلبوم نمی‌کاهم — ماخولا',
+    coverAltEn: 'Nemikaham album cover — Makhoola',
+    band: 'ماخولا',
+    bandEn: 'Makhoola',
+    title: 'نمی‌کاهم',
+    titleEn: 'Nemikaham',
+    date: 'Released · November 5, 2026',
+    dateEn: 'Released · November 5, 2026',
+    labelFa: 'اعضای گروه',
+    labelEn: 'Band members',
+    credits: [
+      { i: 'آواز، گیتار الکتریک، فلوت', b: 'Amir Balafshan' },
+      { i: 'گیتار الکتریک، ترومپت', b: 'Arash Monsef' },
+      { i: 'گیتار باس', b: 'Sina Golnoghreh', me: true },
+      { i: 'درامز', b: 'Roozbeh Smiley' },
+      { i: 'سینتی‌سایزر', b: 'Nima Alizadeh' }
+    ],
+    creditsEn: [
+      { i: 'vocals, electric guitar, flute', b: 'Amir Balafshan' },
+      { i: 'electric guitar, trumpet', b: 'Arash Monsef' },
+      { i: 'bass guitar', b: 'Sina Golnoghreh', me: true },
+      { i: 'drums', b: 'Roozbeh Smiley' },
+      { i: 'synthesizers', b: 'Nima Alizadeh' }
+    ],
+    captionFa: 'هفت قطعه با شعرهای نیما یوشیج؛ از «نمی‌کاهم» و «می‌تراود مهتاب» تا «تی‌تیک»، «ری‌را» و «ای آدم‌ها».',
+    captionEn: 'Seven tracks setting poems by Nima Youshij, from “Nemikaham” and “Mitaravad Mahtab” to “Ti Tik”, “Ri Ra” and “Ay Adamha”.',
+    h2Fa: 'درباره ماخولا',
+    h2En: 'About Makhoola',
+    copyFa: 'ماخولا گروه راک فارسی است و «نمی‌کاهم» تازه‌ترین آلبوم آن‌هاست؛ هفت قطعه با شعرهای نیما یوشیج و با حضور سینا گل‌نقره در گیتار باس.',
+    copyEn: 'Makhoola is a Persian rock band, and “Nemikaham” is their latest album: seven tracks setting poems by Nima Youshij, with Sina Golnoghreh on bass guitar.',
+    membersFa: [
+      { b: 'امیر بال‌افشان', i: 'آواز، گیتار الکتریک، فلوت' },
+      { b: 'آرش منصف', i: 'گیتار الکتریک، ترومپت' },
+      { b: 'روزبه اسمایلی', i: 'درامز' },
+      { b: 'نیما علی‌زاده', i: 'سینتی‌سایزر' },
+      { b: 'سینا گل‌نقره', i: 'گیتار باس', me: true }
+    ],
+    membersEn: [
+      { b: 'Amir Balafshan', i: 'vocals, electric guitar, flute' },
+      { b: 'Arash Monsef', i: 'electric guitar, trumpet' },
+      { b: 'Roozbeh Smiley', i: 'drums' },
+      { b: 'Nima Alizadeh', i: 'synthesizers' },
+      { b: 'Sina Golnoghreh', i: 'bass guitar', me: true }
+    ],
+    link: 'https://open.spotify.com/album/3MDtPlr3ctRWw9DGirS8Wr',
+    linkTextFa: '<span>↗</span> شنیدن در اسپاتیفای',
+    linkTextEn: '<span>↗</span> Listen on Spotify'
   }
 ];
 var albumIdx = 0;
@@ -2165,7 +2220,7 @@ function applyAlbum(idx, en){
     tabs[t].classList.toggle('is-on', +tabs[t].getAttribute('data-album') === idx);
     tabs[t].setAttribute('aria-selected', +tabs[t].getAttribute('data-album') === idx ? 'true' : 'false');
   }
-  if(window.__artBtnSet) window.__artBtnSet(!!A.hasArt, en);
+  if(window.__artBtnSet) window.__artBtnSet(!!A.hasArt, en, A);
 }
 window.__albumIdx = function(){ return albumIdx; };
 window.__albumTabClick = function(i){
@@ -2269,6 +2324,27 @@ var khorosItems = [
   { file: 'khoros-09', label: 'آلبوم خروس', badge: 'TRACKLIST', alt: 'فهرست قطعات آلبوم خروس', type: 'album', dir: 'assets/makhoola-khorus/' },
   { file: 'khoros-10', label: 'آلبوم خروس', badge: 'CREDITS', alt: 'شناسنامه و عوامل تولید آلبوم خروس', type: 'album', dir: 'assets/makhoola-khorus/' }
 ];
+/* album art of «نمی‌کاهم» by ماخولا — 16 booklet pages, chronological order. */
+var nemikahamItems = [
+  { file: 'nemikaham-01', label: 'آلبوم نمی‌کاهم', badge: 'MAKHOOLA', alt: 'کاور آلبوم نمی‌کاهم — ماخولا', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-02', label: 'آلبوم نمی‌کاهم', badge: 'NEMIKAHAM', alt: 'صفحه آغازین بوکلت آلبوم نمی‌کاهم', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-03', label: 'آلبوم نمی‌کاهم', badge: 'LYRICS 01', alt: 'صفحه شعر بوکلت آلبوم نمی‌کاهم — 1', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-04', label: 'آلبوم نمی‌کاهم', badge: 'LYRICS 02', alt: 'صفحه شعر بوکلت آلبوم نمی‌کاهم — 2', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-05', label: 'آلبوم نمی‌کاهم', badge: 'LYRICS 03', alt: 'صفحه شعر بوکلت آلبوم نمی‌کاهم — 3', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-06', label: 'آلبوم نمی‌کاهم', badge: 'LYRICS 04', alt: 'صفحه شعر بوکلت آلبوم نمی‌کاهم — 4', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-07', label: 'آلبوم نمی‌کاهم', badge: 'LYRICS 05', alt: 'صفحه شعر بوکلت آلبوم نمی‌کاهم — 5', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-08', label: 'آلبوم نمی‌کاهم', badge: 'LYRICS 06', alt: 'صفحه شعر بوکلت آلبوم نمی‌کاهم — 6', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-09', label: 'آلبوم نمی‌کاهم', badge: 'LYRICS 07', alt: 'صفحه شعر بوکلت آلبوم نمی‌کاهم — 7', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-10', label: 'آلبوم نمی‌کاهم', badge: 'PORTRAIT 01', alt: 'پرتره اعضای گروه ماخولا — 1', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-11', label: 'آلبوم نمی‌کاهم', badge: 'PORTRAIT 02', alt: 'پرتره اعضای گروه ماخولا — 2', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-12', label: 'آلبوم نمی‌کاهم', badge: 'PORTRAIT 03', alt: 'پرتره اعضای گروه ماخولا — 3', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-13', label: 'آلبوم نمی‌کاهم', badge: 'PORTRAIT 04', alt: 'پرتره اعضای گروه ماخولا — 4', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-14', label: 'آلبوم نمی‌کاهم', badge: 'PORTRAIT 05', alt: 'پرتره اعضای گروه ماخولا — 5', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-15', label: 'آلبوم نمی‌کاهم', badge: 'TRACKLIST', alt: 'فهرست قطعات آلبوم نمی‌کاهم', type: 'album', dir: 'assets/makhoola-nemikaham/' },
+  { file: 'nemikaham-16', label: 'آلبوم نمی‌کاهم', badge: 'CREDITS', alt: 'شناسنامه و عوامل تولید آلبوم نمی‌کاهم', type: 'album', dir: 'assets/makhoola-nemikaham/' }
+];
+var artSets = { khoros: khorosItems, nemikaham: nemikahamItems };
+var artItems = khorosItems;
 var tunSets = { photo: photoItems, poster: posterItems };
 var tunSetKey = 'photo';
 var tunItems = photoItems;
@@ -2345,16 +2421,16 @@ var artLb = document.getElementById('artLb'),
     artBtnLabel = document.getElementById('artBtnLabel'),
     artIdx = 0, artOpen = false, artPre = [];
 function artShow(i){
-  if(!khorosItems.length) return;
-  artIdx = (i + khorosItems.length) % khorosItems.length;
-  var it = khorosItems[artIdx];
+  if(!artItems.length) return;
+  artIdx = (i + artItems.length) % artItems.length;
+  var it = artItems[artIdx];
   if(artLbImg){
     artPre[0] = it.dir + it.file + '.webp';
     artPre[1] = it.dir + 'lite/' + it.file + '.webp';
     artLbImg.setAttribute('src', artPre[0]);
     artLbImg.alt = it.alt;
   }
-  if(artLbCount) artLbCount.textContent = String(artIdx + 1).padStart(2, '0') + ' / ' + String(khorosItems.length).padStart(2, '0');
+  if(artLbCount) artLbCount.textContent = String(artIdx + 1).padStart(2, '0') + ' / ' + String(artItems.length).padStart(2, '0');
   if(artLbLabel) artLbLabel.textContent = it.badge;
 }
 function artSetOpen(v){
@@ -2369,10 +2445,10 @@ function artSetOpen(v){
 function preloadArt(dir){
   for(var j = 1; j <= 2; j++){
     var k = artIdx + j * dir;
-    if(k < 0 || k >= khorosItems.length) continue;
+    if(k < 0 || k >= artItems.length) continue;
     var pi = new Image();
     pi.decoding = 'async';
-    pi.src = khorosItems[k].dir + khorosItems[k].file + '.webp';
+    pi.src = artItems[k].dir + artItems[k].file + '.webp';
   }
 }
 function artDir(){
@@ -2388,10 +2464,14 @@ function artDir(){
 }
 window.__artDir = artDir;
 if(artBtn) artBtn.addEventListener('click', function(){ artDir(); artSetOpen(true); });
-window.__artBtnSet = function(show, en){
+window.__artBtnSet = function(show, en, album){
+  if(album && album.artSet && artSets[album.artSet] && artItems !== artSets[album.artSet]){
+    artItems = artSets[album.artSet];
+    artIdx = 0;
+  }
   if(!artBtn) return;
   artBtn.style.display = show ? '' : 'none';
-  if(artBtnLabel) artBtnLabel.textContent = (en ? 'Album artwork' : 'آلبوم‌آرت‌ها') + ' · ' + khorosItems.length;
+  if(artBtnLabel) artBtnLabel.textContent = (en ? 'Album artwork' : 'آلبوم‌آرت‌ها') + ' · ' + artItems.length;
 };
 var artX = document.getElementById('artLbX');
 if(artX) artX.addEventListener('click', function(){ artSetOpen(false); });
@@ -2422,7 +2502,7 @@ window.__artLb = { open: function(i){ if(typeof i === 'number') artShow(i); artS
 (function(){
   var cur = window.__albumIdx ? window.__albumIdx() : 0;
   var A = (window.ALBUMS || [])[cur];
-  window.__artBtnSet(!!(A && A.hasArt), window.__siteLang === 'en');
+  window.__artBtnSet(!!(A && A.hasArt), window.__siteLang === 'en', A);
   window.__artDir();
 })();
 (function(){
@@ -2713,6 +2793,7 @@ var EN = {
   'band.title': 'Band members',
   'alb.0': 'Carnivalesque <b>Down the River</b>',
   'alb.1': 'Makhoola <b>Khoroos</b>',
+  'alb.2': 'Makhoola <b>Nemikaham</b>',
   'gal.photos': 'Photos',
   'gal.posters': 'Posters',
   'live.h2': 'Gallery',
