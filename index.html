@@ -263,7 +263,7 @@ html[dir=ltr] .chapter-title,html[dir=ltr] .hero-name,html[dir=ltr] .site-nav .m
 .band-members b.me{color:#ffb17f}
 .band-members i{font-style:normal;font-size:10.5px;color:rgba(255,255,255,.38)}
 .band-members i::before{content:'—';margin-left:10px;color:rgba(255,106,42,.5)}
-.sound-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;border-left:1px solid rgba(255,255,255,.08);direction:ltr;padding:14px 0 14px 3vw}
+.sound-stage{position:relative;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;border-left:1px solid rgba(255,255,255,.08);direction:ltr;padding:14px 0 14px 3vw}
 /* --- jewel case: front lid hinged on the left spine, opens with scroll --- */
 .album-figure{position:relative;margin:0;line-height:0}
 .album-figure::before,.album-figure::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgba(255,106,42,.26);border-radius:50%;width:calc(100% + 44px);aspect-ratio:1;animation:orbitpulse 4.8s ease-in-out infinite;pointer-events:none;z-index:0}
@@ -318,12 +318,12 @@ html[dir=ltr] .chapter-title,html[dir=ltr] .hero-name,html[dir=ltr] .site-nav .m
 .archive-tab:hover{color:#fff;border-color:rgba(255,106,42,.5)}
 .archive-tab.is-on{background:rgba(255,106,42,.14);border-color:rgba(255,106,42,.7);color:#fff}
 /* album switcher — Down the River / خروس */
-.album-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.album-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:6}
 .artbtn{appearance:none;cursor:pointer;font-family:Vazirmatn,sans-serif;background:transparent;border:0;color:rgba(255,255,255,.42);font-size:9.5px;letter-spacing:.12em;padding:9px 2px 0;margin-right:14px;display:inline-flex;align-items:center;gap:6px;transition:color .25s ease}
 .artbtn i{font-style:normal;display:grid;grid-template-columns:repeat(2,3.5px);gap:2px}
 .artbtn i u{display:block;width:3.5px;height:3.5px;background:currentColor;border-radius:1px}
 .artbtn:hover,.artbtn:focus-visible{color:#ffb17f}
-.artlb{position:fixed;inset:0;z-index:3000;pointer-events:auto;background:rgba(4,4,5,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:5svh 4vw}
+.artlb{position:fixed;inset:0;z-index:3000;touch-action:none;pointer-events:auto;background:rgba(4,4,5,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:5svh 4vw}
 .artlb.is-open{display:flex}
 .artlb *{pointer-events:auto}
 .artlb-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;flex:1;pointer-events:none}
@@ -352,7 +352,7 @@ html[dir=ltr] .chapter-title,html[dir=ltr] .hero-name,html[dir=ltr] .site-nav .m
   .artlb-nav.next{left:0;right:auto}
   .artlb[data-dir="ltr"] .artlb-nav.prev{left:0;right:auto}
   .artlb[data-dir="ltr"] .artlb-nav.next{right:0;left:auto}.artlb-cap{font-size:10px;gap:8px}}
-.album-tab{appearance:none;cursor:pointer;font-family:Vazirmatn,sans-serif;background:rgba(10,10,10,.72);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.6);border-radius:999px;padding:9px 20px;font-size:11px;letter-spacing:.06em;display:inline-flex;align-items:center;gap:9px;transition:border-color .25s ease,color .25s ease,background .25s ease}
+.album-tab{appearance:none;cursor:pointer;position:relative;z-index:6;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:Vazirmatn,sans-serif;background:rgba(10,10,10,.72);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.6);border-radius:999px;padding:9px 20px;font-size:11px;letter-spacing:.06em;display:inline-flex;align-items:center;gap:9px;transition:border-color .25s ease,color .25s ease,background .25s ease}
 .album-tab b{font-weight:600;font-size:9.5px;color:rgba(255,106,42,.75);letter-spacing:.1em}
 .album-tab:hover{color:#fff;border-color:rgba(255,106,42,.5)}
 .album-tab.is-on{background:rgba(255,106,42,.14);border-color:rgba(255,106,42,.7);color:#fff}
@@ -1842,6 +1842,7 @@ window.addEventListener('keyup', function(e){
 });
 /* touch swipe */
 var touchY0 = null;
+var albumTouch = null;
 var liveTouch = null;
 var bioTouchStart = null, bioTouchOwned = false, bioTouchDone = false;
 var LIVE_GRID_LO = function(){ return sceneStart.live + .12 * SCENE_RANGE.live; },
@@ -1883,11 +1884,38 @@ window.addEventListener('touchstart', function(e){
   bioTouchStart = bioTouchOwned ? e.touches[0].clientY : null;
   bioTouchDone = false;
   touchY0 = shellAfford(e.target, 0) ? null : e.touches[0].clientY;
+  /* taps on controls must never feed the virtual scroll — a few px of finger
+     drift used to move the scene and swallow the click (album tabs froze) */
+  if(e.target.closest && e.target.closest('button,a')) touchY0 = null;
+  albumTouch = null;
+  if(journey.complete && !window.__sinaLock && !sceneHop && vScroll.scene === 'sound'
+     && e.touches.length === 1 && e.target.closest && e.target.closest('.sound-stage')
+     && !(e.target.closest && e.target.closest('button,a'))){
+    albumTouch = {x:e.touches[0].clientX, y:e.touches[0].clientY, done:false};
+    touchY0 = null;
+  }
   liveTouch = null;
   if(journey.complete && !window.__sinaLock && !sceneHop && mqMobileBio.matches
      && vScroll.scene === 'live' && e.touches.length === 1) startLiveTouch(e.touches[0].clientY);
 }, {passive:true});
 window.addEventListener('touchmove', function(e){
+  if(albumTouch && e.touches.length === 1){
+    /* swipe on the album = next/prev album, never the next scene.
+       Leaving the sound scene stays on the nav / swipes outside the album. */
+    e.preventDefault();
+    if(!albumTouch.done){
+      var adx = e.touches[0].clientX - albumTouch.x;
+      var ady = e.touches[0].clientY - albumTouch.y;
+      if(Math.max(Math.abs(adx), Math.abs(ady)) >= 56){
+        var step = (Math.abs(adx) >= Math.abs(ady)) ? (adx < 0 ? 1 : -1) : (ady < 0 ? 1 : -1);
+        var cur = window.__albumIdx ? window.__albumIdx() : 0;
+        var nxt = Math.max(0, Math.min(((window.ALBUMS||[]).length || 1) - 1, cur + step));
+        if(nxt !== cur && window.__albumTabClick) window.__albumTabClick(nxt);
+        albumTouch.done = true;
+      }
+    }
+    return;
+  }
   if(!journey.complete || (touchY0 === null && !liveTouch)) return;
   if(window.__sinaLock){ e.preventDefault(); return; }
   if(sceneHop || sceneTouchBlocked){ e.preventDefault(); return; }
@@ -1921,6 +1949,7 @@ window.addEventListener('touchmove', function(e){
 }, {passive:false});
 function finishTouch(e){
   finishLiveTouch(e.type === 'touchcancel');
+  albumTouch = null;
   touchY0 = null;
   sceneTouchBlocked = false;
   bioTouchStart = null; bioTouchOwned = false; bioTouchDone = false;
@@ -2479,7 +2508,33 @@ var artNext = document.getElementById('artLbNext');
 if(artNext) artNext.addEventListener('click', function(){ artShow(artIdx + 1); preloadArt(1); });
 var artPrev = document.getElementById('artLbPrev');
 if(artPrev) artPrev.addEventListener('click', function(){ artShow(artIdx - 1); preloadArt(-1); });
+/* swipe left/right pages the artwork; arrows keep working too */
+var artTouch = null, artSwipedAt = 0;
+if(artLb){
+  artLb.addEventListener('touchstart', function(e){
+    if(e.touches.length === 1) artTouch = {x:e.touches[0].clientX, y:e.touches[0].clientY};
+  }, {passive:true});
+  artLb.addEventListener('touchmove', function(e){
+    if(!artTouch || e.touches.length !== 1) return;
+    e.preventDefault();
+    var dx = e.touches[0].clientX - artTouch.x;
+    if(artLbImg){ artLbImg.style.transition = 'none'; artLbImg.style.transform = 'translateX(' + (dx * .35).toFixed(1) + 'px)'; }
+  }, {passive:false});
+  artLb.addEventListener('touchend', function(e){
+    if(!artTouch) return;
+    var dx = e.changedTouches[0].clientX - artTouch.x;
+    var dy = e.changedTouches[0].clientY - artTouch.y;
+    artTouch = null;
+    if(artLbImg){ artLbImg.style.transition = 'transform .25s ease'; artLbImg.style.transform = ''; }
+    if(Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy)){
+      artSwipedAt = Date.now();
+      var dir = dx < 0 ? 1 : -1;
+      artShow(artIdx + dir); preloadArt(dir);
+    }
+  }, {passive:true});
+}
 if(artLb) artLb.addEventListener('click', function(e){
+  if(Date.now() - artSwipedAt < 400) return;
   /* کلیک روی پس‌زمینه = بستن. stage و خودِ عکس pointer-events:none دارند تا
      جلوی دکمهٔ ضربدر (که مطلق است) نیفتند، پس هر نقطهٔ آزاد به این می‌رسد. */
   if(e.target === artLb || e.target.classList.contains('artlb-stage')) artSetOpen(false);
